@@ -1,14 +1,14 @@
 def get_grade_and_point(score):
     """Converts a numeric score (0-100) into a letter grade and grade point."""
-    if 70 <= score <= 100:
+    if score >= 70:
         return "A", 5
-    elif 60 <= score <= 69:
+    elif score >= 60:
         return "B", 4
-    elif 50 <= score <= 59:
+    elif score >= 50:
         return "C", 3
-    elif 45 <= score <= 49:
+    elif score >= 45:
         return "D", 2
-    elif 40 <= score <= 44:
+    elif score >= 40:
         return "E", 1
     else:
         return "F", 0
