@@ -3,54 +3,48 @@
 [![Python](https://img.shields.io/badge/Python-3.6+-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A command-line Python application built by **Ishola Nurudeen Adeola** to calculate a student's semester Grade Point Average (GPA), Cumulative Grade Point Average (CGPA), and corresponding Nigerian university Class of Degree on a standard 5.0 grading scale.
+A command-line Python application built by **Ishola Nurudeen Adeola** to calculate a student's semester Grade Point Average (GPA), Cumulative Grade Point Average (CGPA), Target CGPA predictions, and university Class of Degree across both **5.0** and **4.0** grading scales.
 
 ## Features
 
-- **Student & Course Tracking:** Collects student details (Full Name, Department) alongside course codes, credit units, and scores.
-- **Automated Grading & Classification:** Converts numeric scores (0–100, including decimals) into letter grades (A–F) and grade points (5–0), then determines the final degree classification (First Class through Pass/Fail).
-- **Cumulative GPA (CGPA) Support:** Allows students to combine current semester results with previous semester credit units and CGPA for an accurate cumulative standing.
-- **Crash-Proof Input Validation:** Handles invalid inputs (such as non-numeric entries, blank fields, negative numbers, or scores exceeding 100) gracefully without crashing.
-- **Automated Result Export:** Generates a formatted academic result slip in the terminal and saves a permanent copy to `<Student_Name>_CGPA_Result.txt`.
+- **5.0 & 4.0 Grading Scales:** Supports standard Nigerian university 5.0 grading as well as 4.0 grading scales, including decimal score handling.
+- **Target CGPA Predictor:** Computes the exact semester GPA needed across planned credit units to hit a target CGPA (or reports the maximum achievable CGPA).
+- **Cumulative GPA (CGPA) Precision:** Supports combining current semester results with either exact **previous total grade points** or **previous CGPA**.
+- **Duplicate Course Detection & Input Validation:** Warns on duplicate course codes and rejects invalid numbers/blank inputs without crashing.
+- **Automated Export & History:** Saves a sanitized `<Student_Name>_CGPA_Result.txt` slip and appends semester summaries to `cgpa_history.json`.
 
-## Grading & Degree Classification Scale
+## Grading & Degree Classification Scale (5.0 Default)
 
-| Score Range | Letter Grade | Grade Point |
-| :--- | :---: | :---: |
-| 70 – 100 | A | 5 |
-| 60 – 69.9 | B | 4 |
-| 50 – 59.9 | C | 3 |
-| 45 – 49.9 | D | 2 |
-| 40 – 44.9 | E | 1 |
-| 0 – 39.9 | F | 0 |
+| Score Range | Letter Grade | 5.0 Point | 4.0 Point |
+| :--- | :---: | :---: | :---: |
+| 70 – 100 | A | 5 | 4 |
+| 60 – 69.9 | B | 4 | 3 |
+| 50 – 59.9 | C | 3 | 2 |
+| 45 – 49.9 | D | 2 | 1 |
+| 40 – 44.9 | E | 1 | 0 (F) |
+| 0 – 39.9 | F | 0 | 0 (F) |
 
-| CGPA Range (5.0 Scale) | Class of Degree |
-| :--- | :--- |
-| 4.50 – 5.00 | First Class Honours |
-| 3.50 – 4.49 | Second Class Honours (Upper Division) |
-| 2.40 – 3.49 | Second Class Honours (Lower Division) |
-| 1.50 – 2.39 | Third Class Honours |
-| 1.00 – 1.49 | Pass |
-| Below 1.00 | Fail / Academic Probation |
+## How to Run & Test
 
-## How to Run
+```bash
+git clone https://github.com/nurudeenaishola-spec/CGPA.git
+cd CGPA
+python3 CGPA.py
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/nurudeenaishola-spec/CGPA.git
-   cd CGPA
-   ```
+Run the automated test suite:
 
-2. Run the calculator:
-   ```bash
-   python3 CGPA.py
-   ```
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## Project Structure
 
 ```text
 CGPA/
-├── CGPA.py          # Main application script
+├── CGPA.py          # Main CLI calculator, predictor & persistence
+├── tests/
+│   └── test_cgpa.py # Unit tests (scales, predictor, filename safety, history)
 ├── LICENSE          # MIT License
 └── README.md        # Project documentation
 ```
